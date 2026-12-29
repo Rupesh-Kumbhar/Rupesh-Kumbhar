@@ -14,7 +14,9 @@
 
 <!-- <p align="left"> <a href="https://twitter.com/" target="blank"><img src="https://img.shields.io/twitter/follow/?logo=twitter&style=for-the-badge" alt="" /></a> </p> -->
 
-- 🔭 I’m currently working as **Software Engineer @Cognizant**
+<!-- - 🔭 I’m currently working as **Software Engineer @Cognizant** -->
+
+-  🔭 I’m currently working as **Software Engineer @Cognizant** (<!-- EXP_START -->3 yrs 6 mos<!-- EXP_END -->)
 
 - 🌱 I’m currently learning **Spring Boot, React and Java**
 
