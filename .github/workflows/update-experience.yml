@@ -1,0 +1,61 @@
+name: Update Experience
+
+on:
+  schedule:
+    - cron: "0 0 1 * *" # 1st of every month at 00:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update README tenure
+        run: |
+          python3 - <<'EOF'
+          from datetime import date
+          import re
+          from pathlib import Path
+
+          start = date(2023, 6, 1)
+          today = date.today()
+
+          months = (today.year - start.year) * 12 + (today.month - start.month)
+          if today.day < start.day:
+              months -= 1
+          months = max(months, 0)
+
+          yrs, mos = divmod(months, 12)
+          parts = []
+          if yrs:
+              parts.append(f"{yrs} {'yr' if yrs == 1 else 'yrs'}")
+          if mos or not parts:
+              parts.append(f"{mos} {'mo' if mos == 1 else 'mos'}")
+          label = " ".join(parts)
+
+          readme = Path("README.md")
+          text = readme.read_text(encoding="utf-8")
+          updated, count = re.subn(
+              r"(<!-- EXP_START -->).*?(<!-- EXP_END -->)",
+              rf"\g<1>{label}\g<2>",
+              text,
+              flags=re.S,
+          )
+          if count == 0:
+              raise SystemExit("EXP_START/EXP_END markers not found in README.md")
+          readme.write_text(updated, encoding="utf-8")
+          EOF
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet README.md; then
+            git add README.md
+            git commit -m "chore: update Cognizant tenure"
+            git push
+          fi
