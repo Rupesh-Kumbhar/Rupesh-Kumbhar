@@ -16,7 +16,7 @@
 
 <!-- - 🔭 I’m currently working as **Software Engineer @Cognizant** -->
 
--  🔭 I’m currently working as **Software Engineer @Cognizant** (<!-- EXP_START -->3 yrs 6 mos<!-- EXP_END -->)
+-  🔭 I’m currently working as **Software Engineer @Cognizant** (<!-- EXP_START -->3 yrs 7 mos<!-- EXP_END -->)
 
 - 🌱 I’m currently learning **Spring Boot, React and Java**
 
